@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Campus Navigator — Find your way around campus</title>
+<meta name="description" content="Search any place on campus and get the shortest walking route to it." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #10224a; --ink-2: #1e3a8a; --blue: #2563eb; --paper: #eef2f8;
+    --white: #ffffff; --muted: #55627d; --line: #cfd8e8; --route: #ff6a2b;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: Figtree, system-ui, Arial, sans-serif; font-size: 17px; line-height: 1.6; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--route); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  header.site { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  .logo { display: flex; align-items: center; gap: 10px; font: 800 20px "Bricolage Grotesque", Figtree, sans-serif; text-decoration: none; }
+  .logo i { width: 36px; height: 36px; border-radius: 10px; background: var(--ink-2); color: #fff; display: grid; place-items: center; font-style: normal; font-size: 20px; }
+  header.site nav { display: flex; gap: 26px; align-items: center; font-weight: 500; }
+  header.site nav a { text-decoration: none; color: var(--muted); }
+  header.site nav a:hover { color: var(--ink); }
+
+  .btn { display: inline-block; padding: 14px 26px; border-radius: 12px; background: var(--ink-2); color: #fff !important; font-weight: 600; text-decoration: none; transition: background .15s, transform .15s; }
+  .btn:hover { background: var(--ink); transform: translateY(-1px); }
+  .btn.ghost { background: transparent; color: var(--ink) !important; border: 1.5px solid var(--ink); }
+  .btn.ghost:hover { background: var(--ink); color: #fff !important; }
+
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; padding: 36px 0 80px; }
+  h1 { font: 800 clamp(40px, 6vw, 68px)/1.02 "Bricolage Grotesque", Figtree, sans-serif; letter-spacing: -0.03em; margin: 0 0 22px; }
+  .lead { font-size: 20px; color: var(--muted); max-width: 30em; margin: 0 0 32px; }
+  .cta { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .mapcard { background: var(--white); border: 1px solid var(--line); border-radius: 26px; padding: 14px; box-shadow: 0 30px 60px -30px rgba(16,34,74,.35); }
+  .mapcard svg { width: 100%; height: auto; display: block; }
+  .mapcard .grid line { stroke: #e6ecf6; stroke-width: 1; }
+  .mapcard .roads line { stroke: #b9c6de; stroke-width: 5; stroke-linecap: round; }
+  .mapcard .route { fill: none; stroke: var(--route); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 2.6s .5s ease-out forwards; }
+  .mapcard .pin { fill: var(--ink-2); stroke: #fff; stroke-width: 3; transition: fill .15s; }
+  .mapcard a:hover .pin { fill: var(--route); }
+  .mapcard .hit { fill: transparent; }
+  .mapcard text { font: 600 14px Figtree, sans-serif; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+  .mapcard figcaption { padding: 10px 8px 4px; font-size: 14px; color: var(--muted); }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+
+  section { padding: 70px 0; }
+  section.alt { background: var(--white); border-block: 1px solid var(--line); }
+  h2 { font: 800 clamp(28px, 4vw, 40px)/1.1 "Bricolage Grotesque", Figtree, sans-serif; letter-spacing: -0.02em; margin: 0 0 14px; }
+  .sub { color: var(--muted); max-width: 36em; margin: 0 0 40px; }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .features h3 { font: 600 20px "Bricolage Grotesque", Figtree, sans-serif; margin: 0 0 8px; border-top: 3px solid var(--route); padding-top: 14px; }
+  .features p { margin: 0; color: var(--muted); }
+
+  .places { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+  .places a { display: inline-block; padding: 10px 20px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); text-decoration: none; font-weight: 500; transition: all .15s; }
+  .places a:hover { border-color: var(--ink-2); background: var(--ink-2); color: #fff; }
+
+  .steps { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; counter-reset: s; }
+  .steps li { counter-increment: s; }
+  .steps li::before { content: counter(s); display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--ink-2); color: #fff; font-weight: 700; margin-bottom: 14px; }
+  .steps b { display: block; font: 600 19px "Bricolage Grotesque", Figtree, sans-serif; }
+  .steps span { color: var(--muted); }
+
+  .final { background: var(--ink); color: #fff; text-align: center; }
+  .final h2 { margin-bottom: 24px; }
+  .final .btn { background: var(--route); }
+  .final .btn:hover { background: #ff7f47; }
+  footer { padding: 26px 0 36px; color: var(--muted); font-size: 14px; text-align: center; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-bottom: 50px; }
+    .features, .steps { grid-template-columns: 1fr; gap: 28px; }
+    header.site nav a:not(.btn) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mapcard .route { animation: none; stroke-dashoffset: 0; }
+    html { scroll-behavior: auto; }
+    .btn, .places a { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="site">
+    <a class="logo" href="index.html"><i>⌖</i>Campus Navigator</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#places">Places</a>
+      <a href="#how">How it works</a>
+      <a class="btn" href="campus_navigator.html" style="padding:10px 20px">Open map</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Never be late because you got lost on campus.</h1>
+        <p class="lead">Search any place, pick where you are and where you're going, and get the shortest walking route with an estimated time.</p>
+        <div class="cta">
+          <a class="btn" href="campus_navigator.html">Start navigating</a>
+          <a class="btn ghost" href="#places">Browse places</a>
+        </div>
+      </div>
+
+      <figure class="mapcard" style="margin:0">
+        <svg viewBox="0 0 560 520" role="img" aria-label="Schematic map of the campus with a sample route from the Girls Hostel to the Admission Block">
+          <g class="grid"><line x1="0" y1="0" x2="0" y2="520"/><line x1="56" y1="0" x2="56" y2="520"/><line x1="112" y1="0" x2="112" y2="520"/><line x1="168" y1="0" x2="168" y2="520"/><line x1="224" y1="0" x2="224" y2="520"/><line x1="280" y1="0" x2="280" y2="520"/><line x1="336" y1="0" x2="336" y2="520"/><line x1="392" y1="0" x2="392" y2="520"/><line x1="448" y1="0" x2="448" y2="520"/><line x1="504" y1="0" x2="504" y2="520"/><line x1="0" y1="0" x2="560" y2="0"/><line x1="0" y1="52" x2="560" y2="52"/><line x1="0" y1="104" x2="560" y2="104"/><line x1="0" y1="156" x2="560" y2="156"/><line x1="0" y1="208" x2="560" y2="208"/><line x1="0" y1="260" x2="560" y2="260"/><line x1="0" y1="312" x2="560" y2="312"/><line x1="0" y1="364" x2="560" y2="364"/><line x1="0" y1="416" x2="560" y2="416"/><line x1="0" y1="468" x2="560" y2="468"/></g>
+          <g class="roads"><line x1="140.5" y1="280.6" x2="186.9" y2="242.5"/><line x1="140.5" y1="280.6" x2="221.9" y2="450.0"/><line x1="186.9" y1="242.5" x2="85.2" y2="70.0"/><line x1="186.9" y1="242.5" x2="172.6" y2="148.8"/><line x1="172.6" y1="148.8" x2="85.2" y2="70.0"/><line x1="172.6" y1="148.8" x2="284.3" y2="95.8"/><line x1="284.3" y1="95.8" x2="386.7" y2="114.2"/><line x1="386.7" y1="114.2" x2="448.9" y2="136.0"/><line x1="448.9" y1="136.0" x2="474.8" y2="206.1"/><line x1="474.8" y1="206.1" x2="412.3" y2="297.7"/><line x1="412.3" y1="297.7" x2="186.9" y2="242.5"/></g>
+          <polyline class="route" points="85.2,70.0 172.6,148.8 284.3,95.8 386.7,114.2 448.9,136.0 474.8,206.1 412.3,297.7"/>
+          <a href="campus_navigator.html#place=gims"><circle class="pin" cx="140.5" cy="280.6" r="7"/><circle class="hit" cx="140.5" cy="280.6" r="20"/><text x="140.5" y="304.6" text-anchor="middle">Gims</text></a><a href="campus_navigator.html#place=gims_canteen"><circle class="pin" cx="186.9" cy="242.5" r="7"/><circle class="hit" cx="186.9" cy="242.5" r="20"/><text x="174.9" y="230.5" text-anchor="end">Gims Canteen Area</text></a><a href="campus_navigator.html#place=boys_hostel"><circle class="pin" cx="221.9" cy="450.0" r="7"/><circle class="hit" cx="221.9" cy="450.0" r="20"/><text x="221.9" y="476.0" text-anchor="middle">Boys Hostel</text></a><a href="campus_navigator.html#place=girls_hostel"><circle class="pin" cx="85.2" cy="70.0" r="7"/><circle class="hit" cx="85.2" cy="70.0" r="20"/><text x="85.2" y="54.0" text-anchor="middle">Girls Hostel</text></a><a href="campus_navigator.html#place=basketball"><circle class="pin" cx="172.6" cy="148.8" r="7"/><circle class="hit" cx="172.6" cy="148.8" r="20"/><text x="160.6" y="136.8" text-anchor="end">Basketball Court</text></a><a href="campus_navigator.html#place=gips"><circle class="pin" cx="284.3" cy="95.8" r="7"/><circle class="hit" cx="284.3" cy="95.8" r="20"/><text x="284.3" y="79.8" text-anchor="middle">GIPS</text></a><a href="campus_navigator.html#place=canteen"><circle class="pin" cx="386.7" cy="114.2" r="7"/><circle class="hit" cx="386.7" cy="114.2" r="20"/><text x="386.7" y="98.2" text-anchor="middle">Canteen</text></a><a href="campus_navigator.html#place=park"><circle class="pin" cx="448.9" cy="136.0" r="7"/><circle class="hit" cx="448.9" cy="136.0" r="20"/><text x="462.9" y="140.0" text-anchor="start">Park</text></a><a href="campus_navigator.html#place=mandir"><circle class="pin" cx="474.8" cy="206.1" r="7"/><circle class="hit" cx="474.8" cy="206.1" r="20"/><text x="488.8" y="212.1" text-anchor="start">Mandir</text></a><a href="campus_navigator.html#place=admission"><circle class="pin" cx="412.3" cy="297.7" r="7"/><circle class="hit" cx="412.3" cy="297.7" r="20"/><text x="412.3" y="323.7" text-anchor="middle">Admission Block</text></a>
+        </svg>
+        <figcaption>Sample route: Girls Hostel to Admission Block. Tap any place to open it on the map.</figcaption>
+      </figure>
+    </div>
+  </main>
+</div>
+
+<section class="alt" id="features">
+  <div class="wrap">
+    <h2>Everything you need to get around</h2>
+    <p class="sub">Built for students and visitors who just want to know which way to walk.</p>
+    <div class="features">
+      <div><h3>Instant search</h3><p>Type a name like canteen or mandir and the map jumps straight to it.</p></div>
+      <div><h3>Shortest route</h3><p>Pick a start and a destination. The route is calculated over campus walkways and shows distance and walking time.</p></div>
+      <div><h3>Follow me</h3><p>Turn on GPS and watch your progress along the route as you walk.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="places">
+  <div class="wrap">
+    <h2>Places on campus</h2>
+    <p class="sub">10 locations mapped so far. Tap one to see it on the map.</p>
+    <ul class="places"><li><a href="campus_navigator.html#place=gims">Gims</a></li><li><a href="campus_navigator.html#place=gims_canteen">Gims Canteen Area</a></li><li><a href="campus_navigator.html#place=boys_hostel">Boys Hostel</a></li><li><a href="campus_navigator.html#place=girls_hostel">Girls Hostel</a></li><li><a href="campus_navigator.html#place=basketball">Basketball Court</a></li><li><a href="campus_navigator.html#place=gips">GIPS</a></li><li><a href="campus_navigator.html#place=canteen">Canteen</a></li><li><a href="campus_navigator.html#place=park">Park</a></li><li><a href="campus_navigator.html#place=mandir">Mandir</a></li><li><a href="campus_navigator.html#place=admission">Admission Block</a></li></ul>
+  </div>
+</section>
+
+<section class="alt" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">Three taps from lost to on your way.</p>
+    <ol class="steps">
+      <li><b>Choose where you are</b><span>Use the From menu, or search for a nearby landmark.</span></li>
+      <li><b>Choose where you're going</b><span>Select your destination from the To menu.</span></li>
+      <li><b>Walk the route</b><span>Follow the highlighted path, with distance and time shown.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Ready to find your way?</h2>
+    <a class="btn" href="campus_navigator.html">Open the campus map</a>
+  </div>
+</section>
+
+<footer><div class="wrap">Campus Navigator prototype. Map data © OpenStreetMap contributors.</div></footer>
+</body>
+</html>

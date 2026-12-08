@@ -16,7 +16,7 @@ hostel, and get the shortest walking route to it on the map.
 - `campus_navigator.html`: interactive campus map and route finder
 
 ## How to run
-🔗 **Live demo:** campus-navigator-2026.netlify.app
+🌐 **Live Demo:** [Campus Navigator](https://campus-navigator-2026.netlify.app/)
 
 Open the live demo above, or download the repo and open `index.html` in a browser.
 No installation needed.

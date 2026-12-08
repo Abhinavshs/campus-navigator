@@ -21,8 +21,6 @@ hostel, and get the shortest walking route to it on the map.
 Open the live demo above, or download the repo and open `index.html` in a browser.
 No installation needed.
 
-## Team
-
 ## 👥 Project Team
 
 **Project Title:** Campus Navigator – A Web-Based Smart Navigation System for the GNIOT Campus

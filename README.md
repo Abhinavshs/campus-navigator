@@ -1,8 +1,8 @@
 
-# 🗺️ Campus Navigator
+# Campus Navigator
 ### A Web-Based Smart Navigation System for the GNIOT Campus
 
-## 📌 Project Overview
+## Project Overview
 
 Campus Navigator is a web-based smart navigation system developed to help students, visitors, and faculty members easily locate important places within the Greater Noida Institute of Technology (GNIOT) campus.
 
@@ -10,11 +10,11 @@ The system provides an interactive campus map, shortest walking route calculatio
 
 It aims to make campus navigation simple, accessible, and efficient without requiring users to install any application.
 
-## 🌐 Live Demo
+## Live Demo
 
-🔗 **Website:** https://campus-navigator-2026.netlify.app/
+**Website:** https://campus-navigator-2026.netlify.app/
 
-## 🎯 Project Objectives
+## Project Objectives
 
 - Simplify navigation within the GNIOT campus.
 - Help new students and visitors find important locations.
@@ -23,7 +23,7 @@ It aims to make campus navigation simple, accessible, and efficient without requ
 - Enable GPS-based user location tracking.
 - Develop a free and accessible browser-based solution.
 
-## ✨ Key Features
+## Key Features
 
 1. **Interactive Campus Map** – Displays important campus locations.
 2. **Shortest Path Navigation** – Finds optimal walking routes using Dijkstra's Algorithm.
@@ -35,7 +35,7 @@ It aims to make campus navigation simple, accessible, and efficient without requ
 8. **Demo Walk** – Simulates movement along the selected route.
 9. **Walking Time Estimation** – Estimates the time required to reach the destination.
 
-## ⚙️ Technologies Used
+## Technologies Used
 
 | Technology | Application |
 |---|---|
@@ -50,7 +50,7 @@ It aims to make campus navigation simple, accessible, and efficient without requ
 | Geolocation API | GPS tracking |
 | Netlify | Website deployment |
 
-## 🧠 Working Methodology
+## Working Methodology
 
 1. Campus locations are represented as nodes in a graph.
 2. Walkable connections between locations are represented as edges.
@@ -60,13 +60,13 @@ It aims to make campus navigation simple, accessible, and efficient without requ
 6. Leaflet.js displays the route on the interactive campus map.
 7. The Geolocation API enables the Follow Me feature.
 
-## 📍 Project Scope
+## Project Scope
 
 The current prototype maps 10 outdoor campus locations and includes 11 walkway connections.
 
 It provides a foundation for improving campus navigation through web-based technologies.
 
-## ⚠️ Current Limitations
+## Current Limitations
 
 - Currently covers selected outdoor campus locations.
 - Indoor classrooms, laboratories, and floor-wise navigation are not included.
@@ -74,7 +74,7 @@ It provides a foundation for improving campus navigation through web-based techn
 - GPS accuracy depends on the user's device and surroundings.
 - Internet connectivity is required for map tiles.
 
-## 🚀 Future Scope
+## Future Scope
 
 - Indoor navigation and floor-wise maps.
 - Additional campus locations and pathways.
@@ -82,7 +82,7 @@ It provides a foundation for improving campus navigation through web-based techn
 - Improved GPS navigation accuracy.
 - More advanced route planning.
 
-## 📚 Project Information
+## Project Information
 
 - **Project Type:** Academic / Web Development
 - **Course:** B.Tech – Computer Science and Engineering
@@ -92,7 +92,7 @@ It provides a foundation for improving campus navigation through web-based techn
 - **Academic Session:** 2026–2027
 - **Project Guide:** Ms. Vivekta Singh
 
-## 👥 Project Team
+## Project Team
 
 | S. No. | Name | Roll No. |
 |:---:|---|:---:|
@@ -105,4 +105,4 @@ It provides a foundation for improving campus navigation through web-based techn
 
 ---
 
-⭐ **Developed as part of the Innovation & Design Thinking Lab at GNIOT.**
+**Developed as part of the Innovation & Design Thinking Lab at GNIOT.**

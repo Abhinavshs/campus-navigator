@@ -22,28 +22,33 @@ Open the live demo above, or download the repo and open `index.html` in a browse
 No installation needed.
 
 ## Team
-👥 Project Team
 
-Project Title: Campus Navigator – A Web-Based Smart Navigation System for the GNIOT Campus
+## 👥 Project Team
 
-Project Guide: Ms. Vivekta Singh
+**Project Title:** Campus Navigator – A Web-Based Smart Navigation System for the GNIOT Campus
 
-Institution: Greater Noida Institute of Technology (GNIOT)
+**Project Guide:** Ms. Vivekta Singh
 
-Team Members
+**Institution:** Greater Noida Institute of Technology (GNIOT)
 
-S. No.| Name| Class Roll No.
-1| Abhinav Sharma| B2-11
-2| Suryanshu Kumar| B2-07
-3| Ayush Kr| B2-20
-4| Saksham Tiwari| B2-48
-5| Adarsh Kumar Singh| B2-01
-6| Aman Kumar| B2-04
+### Team Members
 
-Department: Department of Applied Sciences
+| S. No. | Name | Class Roll No. |
+|:---:|---|:---:|
+| 1 | Abhinav Sharma | B2-11 |
+| 2 | Suryanshu Kumar | B2-07 |
+| 3 | Ayush Kr | B2-20 |
+| 4 | Saksham Tiwari | B2-48 |
+| 5 | Adarsh Kumar Singh | B2-01 |
+| 6 | Aman Kumar | B2-04 |
 
-Course: B.Tech – Computer Science and Engineering
+### Academic Details
 
-Academic Session: 2026–2027
+- **Department:** Department of Applied Sciences
+- **Course:** B.Tech – Computer Science and Engineering
+- **Academic Session:** 2026–2027
+- **Lab:** Innovation & Design Thinking Lab (AID151)
 
-Lab: Innovation & Design Thinking Lab (AID151)
+---
+
+*Developed as part of the Innovation & Design Thinking Lab project at GNIOT.*
